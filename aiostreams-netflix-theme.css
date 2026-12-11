@@ -76,10 +76,12 @@ body {
   color: #fff;
 }
 
-/* 10-foot UI: everything is rem-based, so one number scales the whole app on a TV */
+/* TV: the app already sizes itself for a TV, so no extra scaling by default.
+   If the title page is still cut off at the bottom, uncomment to shrink everything:
 html[data-tv] {
-  font-size: 120%;
+  font-size: 90%;
 }
+*/
 
 /* Optional: your own logo (use your own artwork)
 [data-ui='brand-logo'] { content: url('https://example.com/logo.png'); }
@@ -129,7 +131,7 @@ html[data-tv] {
 [data-ui='top-tabs-pages'] {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.35rem;
   background: none;
   border: none;
   box-shadow: none;
@@ -138,28 +140,32 @@ html[data-tv] {
 }
 [data-ui='top-tabs'] [data-ui='nav-item'] {
   background: transparent;
-  border-radius: 0;
-  padding: 0.25rem 0;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.9rem;
   font-size: 0.875rem;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--nf-text-soft);
   box-shadow: none;
-  transition: color 0.4s;
+  transition: background-color 0.15s, color 0.15s;
 }
-[data-ui='top-tabs'] [data-ui='nav-item']:hover {
-  color: var(--nf-text-muted);
-}
+/* The page you're on: bright icon with a white bar underneath */
 [data-ui='top-tabs'] [data-ui='nav-item'][aria-current]:not([aria-current='false']) {
   color: #fff;
   font-weight: 700;
   background: transparent;
+  box-shadow: inset 0 -3px 0 #fff;
 }
-/* Remote / keyboard focus: white underline */
-[data-ui='top-tabs'] [data-ui='nav-item']:focus-visible {
-  color: #fff;
+/* Selected / focused with the remote, keys or mouse: solid white, black icon + text */
+[data-ui='top-tabs'] [data-ui='nav-item'][data-ui]:is(:hover, :focus-visible, [data-focused], [data-highlighted]) {
+  background: #fff;
+  color: #000;
+  font-weight: 700;
   outline: none;
-  box-shadow: 0 3px 0 #fff;
+  box-shadow: none;
+}
+[data-ui='top-tabs'] [data-ui='nav-item']:is(:hover, :focus-visible) svg {
+  color: #000;
 }
 
 /* Right-hand group: no pill, just icons and a square-ish avatar */
